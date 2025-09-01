@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HTML & CSS Chessboard</title>
+  <style>
+    :root{
+      --board-size: min(90vmin, 640px);
+      --light: #f0d9b5; /* classic light square */
+      --dark: #b58863;  /* classic dark square */
+      --accent: #3a6ea5;
+      --label-color: rgba(0,0,0,0.6);
+      --piece-size: calc(var(--board-size) / 8 * 0.9);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    body{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+      margin:0;
+      background: linear-gradient(180deg,#eef6fb 0%, #ffffff 60%);
+    }
+
+    .wrapper{
+      display:grid;
+      grid-template-columns: auto var(--board-size) auto;
+      gap:12px;
+      align-items:center;
+    }
+
+    /* Coordinates on left/right and top/bottom */
+    .coords-vertical{
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-weight:600;
+      color:var(--label-color);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      height:var(--board-size);
+      padding:6px 2px;
+      user-select:none;
+    }
+
+    .coords-horizontal{
+      display:flex;
+      justify-content:space-between;
+      color:var(--label-color);
+      font-weight:600;
+      user-select:none;
+    }
+
+    .board-container{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+
+    .chessboard{
+      width:var(--board-size);
+      height:var(--board-size);
+      display:grid;
+      grid-template-columns:repeat(8,1fr);
+      grid-template-rows:repeat(8,1fr);
+      border-radius:12px;
+      box-shadow: 0 6px 20px rgba(50,60,80,0.12);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .square{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:calc(var(--board-size) / 8 * 0.68);
+      line-height:1;
+      user-select:none;
+    }
+
+    .light{ background:var(--light); }
+    .dark{ background:var(--dark); }
+
+    .square .piece{
+      display:inline-block;
+      transform:translateY(4%);
+    }
+
+    /* tiny label inside squares for coordinates (optional) */
+    .square[data-coord]::after{
+      content:attr(data-coord);
+      position:absolute;
+      font-size:0.6rem;
+      color:rgba(0,0,0,0.18);
+      bottom:4px;
+      right:6px;
+      pointer-events:none;
+    }
+
+    /* piece color separation for accessibility */
+    .piece.white{ filter: drop-shadow(0 1px 0 rgba(255,255,255,0.2)); }
+    .piece.black{ filter: drop-shadow(0 1px 0 rgba(0,0,0,0.08)); }
+
+    /* Hover effect to preview moves (visual only) */
+    .square:hover{ outline:4px solid rgba(58,110,165,0.12); outline-offset:-4px; }
+
+    /* Responsive tweaks */
+    @media (max-width:420px){
+      :root{ --board-size: min(95vmin, 360px); }
+      .square[data-coord]::after{ display:none; }
+    }
+
+    /* tiny caption */
+    .caption{
+      margin-top:6px;
+      font-size:0.9rem;
+      text-align:center;
+      color:#334;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrapper" aria-label="Chessboard layout">
+    <div class="coords-vertical" aria-hidden="true">
+    </div>
+
+    <div class="board-container">
+      <div class="chessboard" role="grid" aria-label="Chessboard">
+        <!-- Row 8 -->
+        <div class="square dark"  data-coord="a8"><span class="piece black">♜</span></div>
+        <div class="square light" data-coord="b8"><span class="piece black">♞</span></div>
+        <div class="square dark"  data-coord="c8"><span class="piece black">♝</span></div>
+        <div class="square light" data-coord="d8"><span class="piece black">♛</span></div>
+        <div class="square dark"  data-coord="e8"><span class="piece black">♚</span></div>
+        <div class="square light" data-coord="f8"><span class="piece black">♝</span></div>
+        <div class="square dark"  data-coord="g8"><span class="piece black">♞</span></div>
+        <div class="square light" data-coord="h8"><span class="piece black">♜</span></div>
+
+        <!-- Row 7 -->
+        <div class="square light" data-coord="a7"><span class="piece black">♟</span></div>
+        <div class="square dark"  data-coord="b7"><span class="piece black">♟</span></div>
+        <div class="square light" data-coord="c7"><span class="piece black">♟</span></div>
+        <div class="square dark"  data-coord="d7"><span class="piece black">♟</span></div>
+        <div class="square light" data-coord="e7"><span class="piece black">♟</span></div>
+        <div class="square dark"  data-coord="f7"><span class="piece black">♟</span></div>
+        <div class="square light" data-coord="g7"><span class="piece black">♟</span></div>
+        <div class="square dark"  data-coord="h7"><span class="piece black">♟</span></div>
+
+        <!-- Row 6 -->
+        <div class="square dark"  data-coord="a6"></div>
+        <div class="square light" data-coord="b6"></div>
+        <div class="square dark"  data-coord="c6"></div>
+        <div class="square light" data-coord="d6"></div>
+        <div class="square dark"  data-coord="e6"></div>
+        <div class="square light" data-coord="f6"></div>
+        <div class="square dark"  data-coord="g6"></div>
+        <div class="square light" data-coord="h6"></div>
+
+        <!-- Row 5 -->
+        <div class="square light" data-coord="a5"></div>
+        <div class="square dark"  data-coord="b5"></div>
+        <div class="square light" data-coord="c5"></div>
+        <div class="square dark"  data-coord="d5"></div>
+        <div class="square light" data-coord="e5"></div>
+        <div class="square dark"  data-coord="f5"></div>
+        <div class="square light" data-coord="g5"></div>
+        <div class="square dark"  data-coord="h5"></div>
+
+        <!-- Row 4 -->
+        <div class="square dark"  data-coord="a4"></div>
+        <div class="square light" data-coord="b4"></div>
+        <div class="square dark"  data-coord="c4"></div>
+        <div class="square light" data-coord="d4"></div>
+        <div class="square dark"  data-coord="e4"></div>
+        <div class="square light" data-coord="f4"></div>
+        <div class="square dark"  data-coord="g4"></div>
+        <div class="square light" data-coord="h4"></div>
+
+        <!-- Row 3 -->
+        <div class="square light" data-coord="a3"></div>
+        <div class="square dark"  data-coord="b3"></div>
+        <div class="square light" data-coord="c3"></div>
+        <div class="square dark"  data-coord="d3"></div>
+        <div class="square light" data-coord="e3"></div>
+        <div class="square dark"  data-coord="f3"></div>
+        <div class="square light" data-coord="g3"></div>
+        <div class="square dark"  data-coord="h3"></div>
+
+        <!-- Row 2 -->
+        <div class="square dark"  data-coord="a2"><span class="piece white">♙</span></div>
+        <div class="square light" data-coord="b2"><span class="piece white">♙</span></div>
+        <div class="square dark"  data-coord="c2"><span class="piece white">♙</span></div>
+        <div class="square light" data-coord="d2"><span class="piece white">♙</span></div>
+        <div class="square dark"  data-coord="e2"><span class="piece white">♙</span></div>
+        <div class="square light" data-coord="f2"><span class="piece white">♙</span></div>
+        <div class="square dark"  data-coord="g2"><span class="piece white">♙</span></div>
+        <div class="square light" data-coord="h2"><span class="piece white">♙</span></div>
+
+        <!-- Row 1 -->
+        <div class="square light" data-coord="a1"><span class="piece white">♖</span></div>
+        <div class="square dark"  data-coord="b1"><span class="piece white">♘</span></div>
+        <div class="square light" data-coord="c1"><span class="piece white">♗</span></div>
+        <div class="square dark"  data-coord="d1"><span class="piece white">♕</span></div>
+        <div class="square light" data-coord="e1"><span class="piece white">♔</span></div>
+        <div class="square dark"  data-coord="f1"><span class="piece white">♗</span></div>
+        <div class="square light" data-coord="g1"><span class="piece white">♘</span></div>
+        <div class="square dark"  data-coord="h1"><span class="piece white">♖</span></div>
+
+      </div>
+
+      <div class="coords-horizontal" aria-hidden="true">
+        <span>a</span>
+        <span>b</span>
+        <span>c</span>
+        <span>d</span>
+        <span>e</span>
+        <span>f</span>
+        <span>g</span>
+        <span>h</span>
+      </div>
+
+      <div class="caption">Pure HTML & CSS chessboard — pieces use Unicode. No JavaScript required.</div>
+    </div>
+
+    <div class="coords-vertical" aria-hidden="true">
+      <!-- right-side ranks (repeated for symmetry) -->
+      <span>8</span>
+      <span>7</span>
+      <span>6</span>
+      <span>5</span>
+      <span>4</span>
+      <span>3</span>
+      <span>2</span>
+      <span>1</span>
+    </div>
+  </div>
+</body>
+</html>
